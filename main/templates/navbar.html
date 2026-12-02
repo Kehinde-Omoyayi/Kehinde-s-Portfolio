@@ -8,25 +8,22 @@
       <div class="brand-logo" aria-hidden="true">{{ site_profile.full_name|make_list|first }}</div>
       <div class="brand-text">
         <span class="brand-name">{{ site_profile.full_name }}</span>
-        <span class="brand-sub">Professional Platform</span>
+        Professional Platform
       </div>
     </a>
 
-    <div class="nav-links-wrapper">
-      <ul class="nav-links" id="navLinks" role="list">
-        <li><a href="{% url 'home' %}" class="nav-link" data-nav="home">Home</a></li>
-        <li><a href="{% url 'projects' %}" class="nav-link" data-nav="projects">Projects</a></li>
-        <li><a href="{% url 'dashboards' %}" class="nav-link" data-nav="dashboards">Dashboards</a></li>
-        <li><a href="{% url 'research' %}" class="nav-link" data-nav="research">Research</a></li>
-        <li><a href="{% url 'activity_list' %}" class="nav-link" data-nav="activity_list">Recent</a></li>
-        <li><a href="{% url 'certificate_list' %}" class="nav-link" data-nav="certificate_list">Certificates</a></li>
-        <li><a href="{% url 'cv_view' %}" class="nav-link" data-nav="cv_view">Resume</a></li>
-        <li><a href="{% url 'contact' %}" class="nav-link" data-nav="contact">Contact</a></li>
-      </ul>
+    <ul class="nav-links" id="navLinks" role="list">
 
-      <span class="nav-links-indicator" id="navIndicator" aria-hidden="true"></span>
-    </div>
-
+      <li><a href="{% url 'home' %}"          class="nav-link" data-nav="home">Home</a></li>
+      <li><a href="{% url 'projects' %}"      class="nav-link" data-nav="projects">Projects</a></li>
+      <li><a href="{% url 'dashboards' %}"    class="nav-link" data-nav="dashboards">Dashboards</a></li>
+      <li><a href="{% url 'research' %}"      class="nav-link" data-nav="research">Research</a></li>
+      <li><a href="{% url 'activity_list' %}" class="nav-link" data-nav="activity_list">Recent</a></li>
+      <li><a href="{% url 'certificate_list' %}" class="nav-link" data-nav="certificate_list">Certificates</a></li>
+      <li><a href="{% url 'cv_view' %}"       class="nav-link" data-nav="cv_view">Resume</a></li>
+      <li><a href="{% url 'contact' %}"       class="nav-link" data-nav="contact">Contact</a></li>
+    </ul>
+    <span class="nav-links-indicator" id="navIndicator" aria-hidden="true"></span>
     <div class="nav-actions">
       {% if request.user.is_staff %}
         <a href="{% url 'studio:home' %}" class="nav-editor-link">
@@ -76,7 +73,7 @@
     </ul>
     <div class="mobile-actions">
       {% if request.user.is_staff %}
-        <a href="{% url 'studio:home' %}" class="btn border border-indigo-500 text-indigo-400" style="width:100%;justify-content:center;">
+        <a href="{% url 'studio:home' %}" class="nav-editor-link" style="justify-content:center;">
           <svg class="lm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           Editor
         </a>

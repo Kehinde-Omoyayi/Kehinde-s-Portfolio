@@ -136,7 +136,7 @@ class SiteProfileForm(TailwindFormMixin, forms.ModelForm):
     class Meta:
         model = SiteProfile
         fields = [
-            "full_name", "headline", "role_titles", "short_bio", "profile_picture",
+            "full_name", "headline", "role_titles", "short_bio","profile_picture",
             "about_me", "availability_status", "open_to_roles", "active_cv",
         ]
 

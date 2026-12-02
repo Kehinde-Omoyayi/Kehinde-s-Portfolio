@@ -1,57 +1,56 @@
 (function () {
   "use strict";
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+  if (!searchInput) return;
 
-  const navLinks = document.querySelector(".nav-links");
-  const indicator = document.querySelector(".nav-links-indicator");
+  let debounceTimer;
+  searchInput.addEventListener('input', (e) => {
+    clearTimeout(debounceTimer);
+    const query = e.target.value.trim();
 
-  if (!navLinks || !indicator) return;
-
-  const links = navLinks.querySelectorAll(".nav-link");
-
-  function moveIndicator(link) {
-    if (!link) {
-      indicator.classList.remove("active");
+    if (query.length < 2) {
+      searchResults.innerHTML = '';
       return;
     }
 
-    const linkRect = link.getBoundingClientRect();
-    const wrapperRect = indicator.parentElement.getBoundingClientRect();
-
-    const left = linkRect.left - wrapperRect.left;
-
-    indicator.style.left = `${left}px`;
-    indicator.style.width = `${linkRect.width}px`;
-    indicator.classList.add("active");
-  }
-
-  function getActiveLink() {
-    return (
-      navLinks.querySelector(".nav-link.active") ||
-      navLinks.querySelector(".nav-link[aria-current='page']")
-    );
-  }
-
-  function updateIndicator() {
-    moveIndicator(getActiveLink());
-  }
-
-  links.forEach(function (link) {
-    link.addEventListener("mouseenter", function () {
-      moveIndicator(this);
-    });
+    debounceTimer = setTimeout(() => {
+      const scope = document.body.dataset.searchScope || 'all';
+      fetch(`/search/?q=${encodeURIComponent(query)}&scope=${scope}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.results && data.results.length > 0) {
+            searchResults.innerHTML = data.results.map(item => `
+              <li class="search-result-item">
+                <a href="${item.url}">
+                  <span class="sr-type">${item.type}</span>
+                  <span class="sr-title">${item.title}</span>
+                  ${item.meta ? `<span class="sr-meta">${item.meta.substring(0, 80)}...</span>` : ''}
+                </a>
+              </li>
+            `).join('');
+          } else {
+            searchResults.innerHTML = `<li class="search-result-item"><span class="sr-title">No results found for "${query}"</span></li>`;
+          }
+        })
+        .catch(err => console.error('Search error:', err));
+    }, 300);
   });
+})();
 
-  navLinks.addEventListener("mouseleave", function () {
-    updateIndicator();
-  });
+(function () {
+  "use strict";
+  const bar = document.querySelector(".scroll-progress");
+  if (!bar) return;
 
-  window.addEventListener("resize", updateIndicator);
-
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(updateIndicator);
+  function onScroll() {
+    const el = document.documentElement;
+    const max = el.scrollHeight - el.clientHeight;
+    const pct = max > 0 ? (el.scrollTop / max) * 100 : 0;
+    bar.style.width = pct + "%";
   }
 
-  window.addEventListener("load", updateIndicator);
-
-  updateIndicator();
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
 })();
